@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a17">
+  <title>Great Chess - Timur's Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Great Chess - Timur's Game home">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span class="brand-copy"><strong>GREAT CHESS</strong><small>TIMUR'S GAME</small></span>
+      </a>
+      <div class="topbar-center"><span class="live-dot"></span> LOCAL GAME <span class="topbar-divider">/</span> CLASSIC SETUP</div>
+      <button class="avatar-button" id="admin-toggle" type="button" aria-label="Open admin tools">A<span>ADMIN</span></button>
+    </header>
+
+    <main class="layout">
+      <section class="play-area" aria-label="Chess game">
+        <div class="game-heading">
+          <div>
+            <p class="eyebrow">THE GREAT GAME</p>
+            <h1>Great Chess <span>- Timur's Game</span></h1>
+          </div>
+          <div class="game-actions">
+            <button class="icon-button" id="flip-board" type="button" title="Flip board" aria-label="Flip board">↕</button>
+            <button class="button button-quiet" id="new-game" type="button">↻ <span>New game</span></button>
+          </div>
+        </div>
+
+        <div class="player-card player-top" id="black-player">
+          <span class="player-avatar black-avatar">♚</span>
+          <div class="player-details"><strong>Black Court</strong><small>THE KHANATE</small></div>
+          <span class="player-clock" id="black-clock">∞</span>
+          <span class="turn-indicator" id="black-indicator"></span>
+        </div>
+
+        <div class="board-row">
+          <div class="rank-labels" id="rank-labels" aria-hidden="true"></div>
+          <div class="board-frame">
+            <div class="board" id="board" role="grid" aria-label="Great Chess - Timur's Game board"></div>
+          </div>
+          <div class="eval-track" id="eval-track" aria-label="Material evaluation">
+            <div class="eval-white" id="eval-white"></div>
+            <span class="eval-label" id="eval-label">0.0</span>
+          </div>
+        </div>
+        <div class="file-labels" id="file-labels" aria-hidden="true"></div>
+
+        <div class="player-card player-bottom" id="white-player">
+          <span class="player-avatar white-avatar">♔</span>
+          <div class="player-details"><strong>White Court</strong><small>THE TIMURIDS</small></div>
+          <span class="player-clock" id="white-clock">∞</span>
+          <span class="turn-indicator" id="white-indicator"></span>
+        </div>
+        <p class="board-note"><span class="note-mark">i</span> Select a piece to see its available moves. This browser prototype uses the movement rules described in the supplied files.</p>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel status-panel">
+          <div class="panel-heading"><span class="eyebrow">MATCH STATUS</span><span class="status-chip" id="status-chip"><i></i> IN PROGRESS</span></div>
+          <p class="status-message" id="status-message">White to move</p>
+          <p class="status-subtitle" id="status-subtitle">Choose a piece to begin your campaign.</p>
+          <div class="turn-line"><span>TO MOVE</span><strong id="turn-name">WHITE</strong><span class="turn-piece" id="turn-piece">♔</span></div>
+        </section>
+
+        <section class="panel selected-panel">
+          <div class="panel-heading"><span class="eyebrow">SELECTED PIECE</span><span class="selection-coordinate" id="piece-coordinate">—</span></div>
+          <div class="piece-profile" id="piece-profile">
+            <span class="profile-glyph" id="profile-glyph">◇</span>
+            <div><h2 id="piece-name">No piece selected</h2><p id="piece-color">Choose a piece on the board</p></div>
+          </div>
+          <p class="piece-description" id="piece-description">Piece details and movement notes will appear here.</p>
+        </section>
+
+        <section class="panel move-panel">
+          <div class="panel-heading"><span class="eyebrow">CAMPAIGN LOG</span><span class="move-count" id="move-count">0 PLY</span></div>
+          <div class="move-list" id="move-list"><div class="empty-log">Your moves will be recorded here.</div></div>
+          <div class="log-actions">
+            <button class="text-button" id="undo-move" type="button" disabled>← Undo move</button>
+            <div class="replay-actions">
+              <button class="text-button" id="previous-move" type="button" disabled>‹ Back</button>
+              <button class="text-button" id="next-move" type="button" disabled>Forward ›</button>
+            </div>
+            <button class="text-button" id="return-live" type="button" hidden>Live position →</button>
+          </div>
+        </section>
+
+        <section class="panel controls-panel">
+          <div class="panel-heading"><span class="eyebrow">TABLE SETTINGS</span></div>
+          <label class="setting-row"><span><strong>Legal move hints</strong><small>Show destinations for selected piece</small></span><input id="toggle-hints" type="checkbox" checked><i class="switch"></i></label>
+          <label class="setting-row"><span><strong>Capture own pieces</strong><small>Allow a move onto your own piece</small></span><input id="toggle-own-capture" type="checkbox"><i class="switch"></i></label>
+          <label class="setting-row"><span><strong>Position evaluation</strong><small>Low-depth search after every move</small></span><input id="toggle-eval" type="checkbox" checked><i class="switch"></i></label>
+          <button class="models-button" id="models-button" type="button"><span>Models</span><small>Piece designs & 3D archive</small><b>›</b></button>
+        </section>
+
+        <section class="online-card">
+          <div class="online-icon" aria-hidden="true">⌁</div>
+          <div><strong>Play across the map</strong><p>Create a room code to share with a friend.</p></div>
+          <button id="invite-button" type="button" aria-label="Create invite">↗</button>
+        </section>
+        <p class="prototype-note">Online matchmaking and 3D model rendering require a game server / Bevy app and are not connected in this static website.</p>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="admin-dialog" class="modal">
+    <form method="dialog" class="modal-card" id="admin-form">
+      <div class="modal-heading"><div><p class="eyebrow">WORKSHOP</p><h2>Admin editor</h2></div><button class="close-button" type="button" aria-label="Close">×</button></div>
+      <label class="form-field">Piece to customize<select id="admin-piece"></select></label>
+      <label class="form-field">Custom piece name<input id="custom-name" type="text" maxlength="24" placeholder="Use the historical name"></label>
+      <label class="form-field">Model file (.glb)<input id="model-file" type="file" accept=".glb,model/gltf-binary"><small id="model-name">No model selected</small></label>
+      <div class="modal-divider"></div>
+      <label class="form-field">House rules<textarea id="rules-text" rows="4" placeholder="Add your table's house rules…"></textarea></label>
+      <div class="modal-actions"><button class="button button-quiet" id="save-rules" type="button">Save rules</button><button class="button button-primary" id="save-piece" type="button">Save piece</button></div>
+      <p class="modal-footnote">Settings are stored in this browser. Model files are recorded by name only; they are not rendered by the static prototype.</p>
+    </form>
+  </dialog>
+
+  <dialog id="invite-dialog" class="modal">
+    <form method="dialog" class="modal-card invite-modal">
+      <div class="modal-heading"><div><p class="eyebrow">OPEN A GATEWAY</p><h2>Invite a friend</h2></div><button class="close-button" type="button" aria-label="Close">×</button></div>
+      <p class="invite-copy">Share this room code with your opponent. This is a local demo code; online play is not connected yet.</p>
+      <div class="room-code" id="room-code">TIMUR-0000</div>
+      <button class="button button-primary copy-button" id="copy-code" type="button">Copy room code</button>
+    </form>
+  </dialog>
+  <dialog id="models-dialog" class="modal models-modal">
+    <form method="dialog" class="modal-card" id="models-form">
+      <div class="modal-heading"><div><p class="eyebrow">MODEL WORKSHOP</p><h2>Piece models</h2></div><button class="close-button" type="button" aria-label="Close">×</button></div>
+      <div class="model-controls">
+        <label class="form-field">Piece<select id="model-piece"></select></label>
+      </div>
+      <label class="piece-upload" for="piece-design-file">
+        <span class="piece-preview" id="piece-preview">♞</span>
+        <span><strong>Upload piece design</strong><small id="piece-design-name">PNG, SVG, JPG or WEBP</small></span>
+        <b>Choose file</b>
+      </label>
+      <input class="hidden-file" id="piece-design-file" type="file" accept=".png,.jpg,.jpeg,.svg,.webp,image/png,image/jpeg,image/svg+xml,image/webp">
+      <div class="king-presets" id="king-presets" hidden>
+        <p class="king-presets-title">King model set</p>
+        <div class="preset-grid">
+          <button class="preset-button" type="button" data-preset="mughal"><span class="preset-art preset-mughal" aria-hidden="true"></span><small>Mughal</small></button>
+          <button class="preset-button" type="button" data-preset="sultan"><span class="preset-art preset-sultan" aria-hidden="true"></span><small>Sultan</small></button>
+          <button class="preset-button" type="button" data-preset="timurid"><span class="preset-art preset-timurid" aria-hidden="true"></span><small>Timurid</small></button>
+        </div>
+      </div>
+      <div class="modal-actions"><button class="button button-quiet" id="remove-piece-design" type="button">Remove design</button><button class="button button-primary" id="save-piece-design" type="button">Save design</button></div>
+      <div class="modal-divider"></div>
+      <button class="archive-button" id="archive-button" type="button"><span><strong>3D Archive</strong><small id="archive-count">0 stored models</small></span><b>Open ›</b></button>
+    </form>
+  </dialog>
+  <dialog id="archive-dialog" class="modal archive-modal">
+    <div class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">LOCAL 3D STORAGE</p><h2>3D Archive</h2></div><button class="close-button" type="button" aria-label="Close">×</button></div>
+      <label class="archive-upload" for="glb-file"><span><strong>Add 3D model</strong><small>GLB or GLTF file</small></span><b>Choose file</b></label>
+      <input class="hidden-file" id="glb-file" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json">
+      <label class="form-field">Assign to piece<select id="archive-piece"></select></label>
+      <div class="archive-list" id="archive-list"><div class="empty-log">No 3D models stored yet.</div></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

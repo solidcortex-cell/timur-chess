@@ -28,6 +28,9 @@ button { color: inherit; }
 .topbar-center { display: flex; gap: 9px; align-items: center; font: 10px "DM Mono", monospace; color: #b6c0b9; letter-spacing: .12em; }
 .live-dot, .status-chip i { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: #8dbb86; box-shadow: 0 0 9px #8dbb8677; }
 .topbar-divider { color: #53625a; margin: 0 3px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.rulebook-button { min-height: 31px; padding: 0 12px; border: 1px solid #53634f; border-radius: 20px; background: #202c24; color: #dcdcc9; cursor: pointer; font-size: 10px; letter-spacing: .08em; }
+.rulebook-button:hover { border-color: #96a17f; background: #29372d; }
 .avatar-button { background: transparent; border: 1px solid #39483e; border-radius: 20px; padding: 6px 10px 6px 6px; color: #cad3ca; display: flex; gap: 8px; align-items: center; cursor: pointer; font-size: 10px; letter-spacing: .08em; }
 .avatar-button::first-letter { color: var(--gold); }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 325px; gap: clamp(35px, 6vw, 88px); padding: 45px 3.8% 0; align-items: start; }
@@ -205,10 +208,20 @@ h1 span { color: #a4b09f; font-weight: 500; }
 .invite-copy { color: #a6b3a8; font-size: 11px; line-height: 1.6; }
 .room-code { padding: 16px; margin: 16px 0; text-align: center; border: 1px dashed #64745d; border-radius: 6px; background: #121b17; color: #e3c176; letter-spacing: .18em; font: 19px "DM Mono", monospace; }
 .copy-button { width: 100%; }
+.rulebook-modal { width: min(680px, calc(100% - 28px)); }
+.rulebook-modal .modal-card { max-height: min(82vh, 760px); overflow-y: auto; }
+.rulebook-content section { margin: 0 0 16px; padding-bottom: 16px; border-bottom: 1px solid #344139; }
+.rulebook-content section:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.rulebook-content h3 { margin: 0 0 7px; color: #e2c98f; font: 600 15px "Playfair Display", Georgia, serif; }
+.rulebook-content p { margin: 0; color: #adb9ae; font-size: 11px; line-height: 1.65; }
+.rules-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 14px; margin: 0; }
+.rules-list div { padding: 8px 9px; border: 1px solid #344139; border-radius: 6px; background: #141d18; }
+.rules-list dt { color: #dde3d7; font-size: 10px; font-weight: 700; }
+.rules-list dd { margin: 3px 0 0; color: #96a399; font-size: 9px; line-height: 1.55; }
 .toast { position: fixed; bottom: 24px; left: 50%; z-index: 5; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 10px 15px; border: 1px solid #596a58; border-radius: 6px; background: #26382c; color: #e8ebde; font-size: 11px; transition: .2s; }
 .toast.visible { opacity: 1; transform: translate(-50%, 0); }
 
 @media (min-width: 1300px) { .layout { grid-template-columns: minmax(0, 760px) 325px; justify-content: center; } }
 @media (max-width: 900px) { .app-shell { padding: 0 22px 35px; } .layout { grid-template-columns: minmax(0, 1fr) 285px; gap: 28px; padding-left: 0; padding-right: 0; } }
 @media (max-width: 700px) { .app-shell { padding: 0 15px 28px; } .topbar { height: 65px; } .topbar-center { display: none; } .layout { display: flex; flex-direction: column; padding-top: 28px; gap: 25px; } .play-area, .side-panel { width: 100%; } .side-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .status-panel, .move-panel { grid-column: span 2; } .controls-panel { grid-column: span 2; } .online-card, .prototype-note { grid-column: span 2; } .game-heading { margin-bottom: 17px; } .board-row { grid-template-columns: 15px minmax(0, 1fr) 12px; gap: 4px; } .board-frame { padding: 4px; } .file-labels { margin-left: 19px; padding-left: 4px; padding-right: 4px; } .piece { font-size: clamp(14px, 6vw, 34px); } .square-index { font-size: 6px; } }
-@media (max-width: 430px) { .side-panel { grid-template-columns: 1fr; } .side-panel > * { grid-column: 1 !important; } .game-actions .button span { display: none; } .game-actions .button { padding: 0 10px; } .player-card { height: 43px; } }
+@media (max-width: 430px) { .side-panel { grid-template-columns: 1fr; } .side-panel > * { grid-column: 1 !important; } .game-actions .button span { display: none; } .game-actions .button { padding: 0 10px; } .player-card { height: 43px; } .rulebook-button { padding: 0 8px; } .avatar-button span { display: none; } .avatar-button { width: 31px; height: 31px; justify-content: center; padding: 0; } .rules-list { grid-template-columns: 1fr; } }

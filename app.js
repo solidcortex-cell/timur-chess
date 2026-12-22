@@ -839,6 +839,7 @@
         showToast("Copy is unavailable; select the code to copy it.");
       }
     });
+    $("rulebook-toggle").addEventListener("click", () => $("rulebook-dialog").showModal());
     $("admin-form").addEventListener("submit", event => event.preventDefault());
     document.querySelectorAll(".modal").forEach(modal => {
       modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
